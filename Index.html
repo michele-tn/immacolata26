@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buona Immacolata | Michele-Tn</title>
+<meta name="claude:search" content="Pagina di auguri per l’Immacolata con un albero 3D fatto di simboli di codice che ruota, neve, stelle interattive e un pannello in stile terminale. Si trascina per ruotare e si tocca per far scoppiare scintille. Firmata Michele-Tn.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg1:#050b24;--bg2:#12266b;--text:#eaf3ff;--muted:#9db6e6;--glyph:#cfe6ff;--gold:#ffd86b;--accent:#5ab0ff;--panel:rgba(8,18,52,.72);--line:#ffd86b;--ok:#3ddc84;--mag:#e060e8;--cy:#5fd6e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#050b24;--bg2:#12266b}}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg1:#d9ebff;--bg2:#9cc4f5;--text:#0b1f55;--muted:#35508f;--glyph:#123a8f;--gold:#b8860b;--accent:#0b5fd0;--panel:rgba(255,255,255,.78);--line:#b8860b;--ok:#0a7a3a;--mag:#8a1f93;--cy:#0a6f7a}}
+:root[data-theme="dark"]{--bg1:#050b24;--bg2:#12266b}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 0%,var(--bg2),var(--bg1) 75%) fixed;color:var(--text);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-x:hidden}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 14px 28px}
+h1{margin:6px 0 2px;text-align:center;font-size:clamp(1.7rem,7.5vw,3rem);letter-spacing:.04em;color:var(--text);text-shadow:0 0 18px var(--accent),0 0 40px var(--accent)}
+h1 span{color:var(--gold)}
+#msg{min-height:2.6em;text-align:center;color:var(--muted);font-size:clamp(.85rem,3.4vw,1.05rem);margin:0 0 6px}
+#msg::after{content:"▍";animation:bl 1s steps(2) infinite;color:var(--gold)}
+@keyframes bl{50%{opacity:0}}
+#stage{position:relative;height:clamp(340px,60vh,540px);touch-action:pan-y;cursor:grab}
+#stage:active{cursor:grabbing}
+canvas#tree{width:100%;height:100%;display:block}
+.hint{position:absolute;bottom:4px;width:100%;text-align:center;font-size:.72rem;color:var(--muted);pointer-events:none}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 16px}
+button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--accent);border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px;transition:transform .15s,box-shadow .15s}
+button:hover{box-shadow:0 0 14px var(--accent);transform:translateY(-2px)}
+button[aria-pressed="false"]{opacity:.55}
+.term{background:var(--panel);border:1px solid var(--line);padding:12px;backdrop-filter:blur(4px)}
+.term h2{margin:0 0 8px;font-size:.85rem;font-weight:400;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.82rem;min-width:420px}
+th{color:var(--gold);text-align:left;padding:4px 10px;border-bottom:1px solid var(--line);font-weight:600}
+td{padding:3px 10px;white-space:nowrap}
+td:nth-child(1){color:var(--cy)}td:nth-child(2){color:var(--mag)}td:nth-child(3){color:var(--ok)}td:nth-child(4){color:var(--accent)}
+.sig{margin-top:14px;border-top:1px solid var(--muted);border-bottom:1px solid var(--muted);padding:10px 4px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;font-size:.85rem}
+.sig b{font-style:italic;font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;color:var(--gold);letter-spacing:.03em;text-shadow:0 0 10px var(--gold)}
+.eq{display:flex;align-items:flex-end;gap:3px;height:22px}
+.eq i{display:block;width:4px;background:var(--accent);height:4px;border-radius:1px}
+.sig{display:block;padding:14px 6px}
+.l1{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:clamp(.8rem,3.6vw,1rem)}
+.face{color:var(--text)}
+.tag{font-style:italic;font-family:Georgia,"Times New Roman",serif;color:var(--accent);font-size:1.1em}
+.stairs{color:var(--muted);letter-spacing:-.05em}
+.player{display:flex;align-items:center;gap:6px;color:var(--muted);margin-left:auto}
+#wave{letter-spacing:.08em;color:var(--accent)}
+.l2{margin-top:8px;font-size:clamp(1rem,4.6vw,1.4rem);color:var(--muted)}
+.l2 b{font-size:1.25em;background:linear-gradient(90deg,var(--gold),var(--text),var(--gold));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:sh 4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.l2 b{animation:none}}
+@media (prefers-reduced-motion:reduce){#msg::after{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+<h1>Buona <span>Immacolata</span></h1>
+<p id="msg" aria-live="polite"></p>
+<div id="stage"><canvas id="tree" role="img" aria-label="Albero 3D fatto di simboli di codice con una corona di dodici stelle"></canvas><div class="hint">trascina per ruotare · tocca per le scintille</div></div>
+<div class="btns">
+<button id="bAuguri">✨ Nuovo augurio</button>
+<button id="bSnow" aria-pressed="true">❄ Neve</button>
+<button id="bSpin" aria-pressed="true">⟳ Rotazione</button>
+<button id="bBurst">🌟 Stelle</button>
+</div>
+<section class="term">
+<div class="sig">
+<div class="l1"><span class="face">'(◣_◢)'</span><span class="tag">M!k¡π9³</span><span class="stairs" aria-hidden="true">▓▒░▇▆▅▃▂</span><span class="player"><span>▶•</span><span id="wave" aria-hidden="true"></span><span id="tm">00:00</span></span></div>
+<div class="l2">Firma: <b>Michele-Tn</b></div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+var cv=document.getElementById('tree'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');
+var sc=document.getElementById('snow'),sx=sc.getContext('2d');
+var dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0,SW=0,SH=0;
+var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+var code=['{}','</>','=>','[ ]','&&','!=','++','/*','01','::','$','??'];
+var pts=[],N=460,i;
+for(i=0;i<N;i++){var u=i/N,y=-.85+1.75*u,r=.88*(1-u)+.06,a=i*2.399;
+pts.push({x:Math.cos(a)*r,y:y,z:Math.sin(a)*r,ch:code[i%code.length],s:Math.random()*6.28,k:1})}
+for(i=0;i<12;i++){var b=i/12*6.28;pts.push({x:Math.cos(b)*.34,y:1.18,z:Math.sin(b)*.34,ch:'✦',s:i,k:1.5,gold:1})}
+pts.push({x:0,y:1.42,z:0,ch:'★',s:0,k:3,gold:1});
+for(i=0;i<6;i++)pts.push({x:(i%2?.05:-.05),y:-.95-i*.07,z:0,ch:'||',s:0,k:1,trunk:1});
+var ang=.5,vel=.012,base=.012,spin=true,drag=false,lx=0,moved=0,spark=[],snowOn=true,flakes=[];
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function size(){W=stage.clientWidth;H=stage.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+SW=innerWidth;SH=innerHeight;sc.width=SW*dpr;sc.height=SH*dpr;sx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',size);size();
+for(i=0;i<110;i++)flakes.push({x:Math.random()*2000,y:Math.random()*2000,r:Math.random()*2+.6,v:Math.random()*.8+.3,p:Math.random()*6.28});
+function burst(x,y,n){for(var j=0;j<n;j++){var t=Math.random()*6.28,v=Math.random()*3.5+1;spark.push({x:x,y:y,vx:Math.cos(t)*v,vy:Math.sin(t)*v-1,l:1,c:j%3?'#ffffff':'#ffd86b'})}}
+stage.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;moved=0;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);ang+=dx*.01;vel=dx*.01});
+stage.addEventListener('pointerup',function(e){drag=false;if(moved<6){var r=stage.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top,40)}});
+var gc,gold,t0=performance.now();
+function draw(now){
+var t=(now-t0)/1000;
+if(!drag){ang+=vel;vel+=((spin?base:0)-vel)*.03}
+var c=Math.cos(ang),s=Math.sin(ang),cx=W/2,cy=H*.52,scl=Math.min(W*.42,H*.36);
+gc=css('--glyph');gold=css('--gold');
+ctx.clearRect(0,0,W,H);ctx.textAlign='center';ctx.textBaseline='middle';
+var pr=[];for(i=0;i<pts.length;i++){var p=pts[i];pr.push({p:p,x:p.x*c-p.z*s,z:p.x*s+p.z*c})}
+pr.sort(function(a,b){return a.z-b.z});
+for(i=0;i<pr.length;i++){var q=pr[i],p=q.p,f=3.4/(3.4-q.z),dep=(q.z+1)/2;
+var tw=.55+.45*Math.sin(t*2.2+p.s*3);
+ctx.globalAlpha=Math.max(.15,Math.min(1,(.35+.65*dep)*(p.gold?1:tw+.2)));
+ctx.fillStyle=p.gold?gold:(p.trunk?gold:gc);
+if(p.gold){ctx.shadowColor=gold;ctx.shadowBlur=12}else ctx.shadowBlur=0;
+ctx.font=(Math.max(7,scl*.07*f*p.k))+'px ui-monospace,Menlo,Consolas,monospace';
+ctx.fillText(p.ch,cx+q.x*scl*f,cy-p.y*scl*f+q.z*scl*.07)}
+ctx.shadowBlur=0;ctx.globalAlpha=1;
+for(i=spark.length-1;i>=0;i--){var k=spark[i];k.x+=k.vx;k.y+=k.vy;k.vy+=.06;k.l-=.016;if(k.l<=0){spark.splice(i,1);continue}
+ctx.globalAlpha=k.l;ctx.fillStyle=k.c;ctx.fillText('✦',k.x,k.y)}
+ctx.globalAlpha=1;
+sx.clearRect(0,0,SW,SH);
+if(snowOn){sx.fillStyle=css('--text');for(i=0;i<flakes.length;i++){var fl=flakes[i];fl.y+=fl.v;fl.x+=Math.sin(t+fl.p)*.4;if(fl.y>SH){fl.y=-5;fl.x=Math.random()*SW}if(fl.x>SW)fl.x=0;
+sx.globalAlpha=.7;sx.beginPath();sx.arc(fl.x%SW,fl.y,fl.r,0,6.28);sx.fill()}}
+requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+var msgs=['Che la luce dell’Immacolata illumini l’inizio dell’Avvento. 🌟','Una giornata di pace, di serenità e di stelle per te e i tuoi cari.','Buona festa! Che questo giorno porti dolcezza e speranza.','Dodici stelle in cielo, un solo augurio: sorridi e splendi. ✨'];
+var mi=0,tmr,msgEl=document.getElementById('msg');
+function type(txt){clearInterval(tmr);var n=0;msgEl.textContent='';tmr=setInterval(function(){n++;msgEl.textContent=txt.slice(0,n);if(n>=txt.length)clearInterval(tmr)},reduce?1:28)}
+type(msgs[0]);
+document.getElementById('bAuguri').onclick=function(){mi=(mi+1)%msgs.length;type(msgs[mi]);burst(W/2,H*.2,50)};
+document.getElementById('bSnow').onclick=function(){snowOn=!snowOn;this.setAttribute('aria-pressed',snowOn)};
+document.getElementById('bSpin').onclick=function(){spin=!spin;this.setAttribute('aria-pressed',spin)};
+document.getElementById('bBurst').onclick=function(){for(var j=0;j<6;j++)burst(Math.random()*W,Math.random()*H*.7,30)};
+var tm=document.getElementById('tm'),wv=document.getElementById('wave'),st=Date.now(),wc=['ı','|','l','ı','|','ıl'];
+function tick(){var e=Math.floor((Date.now()-st)/1000)%3600;
+tm.textContent=String(Math.floor(e/60)).padStart(2,'0')+':'+String(e%60).padStart(2,'0');
+var w='';for(var j=0;j<22;j++)w+=(j%7==0)?'ı':wc[Math.floor(Math.random()*wc.length)];wv.textContent=w}
+setInterval(tick,reduce?1000:140);tick();
+})();
+</script>
+</body>
+</html>
